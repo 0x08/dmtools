@@ -1,0 +1,13 @@
+# kubectl apply -k k8s
+namespace: dmtools
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+  - redirect.yaml
+  - hsts.yaml
+images:
+  - name: dmtools
+    newName: ghcr.io/0x08/dmtools
+    newTag: latest

@@ -8,7 +8,7 @@ No servers, no databases, no complex setup. Just open the HTML file and play.
 
 ## 🚀 Quick Start
 
-1. **Download the code**: Save the `dm_tracker.html` file to your local computer. Everything (including the styling engine) is bundled inside that one file, so it needs no internet connection.
+1. **Download the code**: Save the `index.html` file to your local computer. Everything (including the styling engine) is bundled inside that one file, so it needs no internet connection.
 2. **Launch**: Double-click the file to open it in any modern web browser (Chrome, Firefox, Edge, Safari).
 3. **Play**: Bookmark it for immediate access behind your DM screen.
 
@@ -56,3 +56,22 @@ No servers, no databases, no complex setup. Just open the HTML file and play.
 ## 🔒 Security & Privacy
 
 - **100% Offline**: This application doesn't collect analytics, communicate with cloud data silos, or make external API requests. Your campaign notes and character names remain strictly private to your computer.
+
+---
+
+## 🚢 Running it on a server
+
+Every push to `main` builds the image `ghcr.io/0x08/dmtools`: the page and a small web server. To try it locally:
+
+```sh
+docker build -t dmtools . && docker run --rm -p 8080:8080 dmtools
+```
+
+`k8s/` runs it in a k3s cluster with Traefik and cert-manager, at the address in `k8s/ingress.yaml`:
+
+```sh
+kubectl apply -k k8s
+kubectl -n dmtools rollout restart deploy/dmtools # after an update
+```
+
+The server stores nothing. Everything stays in the browser, separately for each address the page is opened from.
