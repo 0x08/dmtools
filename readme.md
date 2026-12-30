@@ -2,11 +2,13 @@
 
 A lightweight, blazing-fast, pure frontend web application designed for Dungeon Masters running high-stakes tabletop RPG combat. It handles initiative order with active turn management, tracks monster hit points with instant math modifiers, and saves a persistent library of creatures right inside your browser's native memory.
 
-No servers, no databases, no complex setup. Just open the HTML file and play.
+No accounts, no databases, no complex setup. Open <https://dmtools.ultraworld.be> and play, or download the HTML file and use it offline.
 
 ---
 
 ## 🚀 Quick Start
+
+Use it online at <https://dmtools.ultraworld.be>, or keep your own copy:
 
 1. **Download the code**: Save the `index.html` file to your local computer. Everything (including the styling engine) is bundled inside that one file, so it needs no internet connection.
 2. **Launch**: Double-click the file to open it in any modern web browser (Chrome, Firefox, Edge, Safari).
@@ -55,7 +57,7 @@ No servers, no databases, no complex setup. Just open the HTML file and play.
 
 ## 🔒 Security & Privacy
 
-- **100% Offline**: This application doesn't collect analytics, communicate with cloud data silos, or make external API requests. Your campaign notes and character names remain strictly private to your computer.
+- **Your data stays with you**: The page doesn't collect analytics or send anything you enter to a server, not even when you use it online. Your encounters and creatures are only saved in your own browser.
 
 ---
 
