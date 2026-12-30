@@ -61,6 +61,12 @@ Use it online at <https://dmtools.ultraworld.be>, or keep your own copy:
 
 ---
 
+## 🐛 Bugs & Requests
+
+Found a bug, or missing something? [Open an issue](https://github.com/0x08/dmtools/issues) (you need a GitHub account).
+
+---
+
 ## 🚢 Running it on a server
 
 Every push to `main` builds the image `ghcr.io/0x08/dmtools`: the page and a small web server. To try it locally:
