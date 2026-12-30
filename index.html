@@ -17,7 +17,7 @@
 //# sourceMappingURL=/sm/5f190017688f2b30dd0d9c5814a6088d0d5d2545a106810773899534b4dbf033.map
     </script>
   </head>
-  <body class="bg-gray-900 text-gray-100 min-h-screen p-6">
+  <body class="bg-gray-900 text-gray-100 min-h-screen p-3 sm:p-6">
     <div class="max-w-6xl mx-auto">
       <header class="mb-8 border-b border-gray-700 pb-4">
         <h1 class="text-3xl font-bold text-red-500">
@@ -52,7 +52,7 @@
                 <datalist id="saved-names"></datalist>
               </div>
 
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
                 <div>
                   <label class="block text-sm font-medium mb-1"
                     >Initiative
@@ -177,9 +177,13 @@
         </div>
 
         <!-- RIGHT COLUMN: INITIATIVE LIST -->
-        <div class="bg-gray-800 p-5 rounded-lg shadow-lg md:col-span-2 h-fit">
+        <!-- The table needs a card of at least 42rem (@2xl). In a narrower one,
+             each row takes two lines: see renderTable. -->
+        <div
+          class="@container bg-gray-800 p-5 rounded-lg shadow-lg md:col-span-2 h-fit"
+        >
           <div
-            class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4 pb-4 border-b border-gray-700"
+            class="flex flex-col @2xl:flex-row justify-between items-start @2xl:items-center gap-4 mb-4 pb-4 border-b border-gray-700"
           >
             <div class="flex items-center gap-3">
               <h2 class="text-xl font-semibold text-gray-200">
@@ -193,32 +197,34 @@
 
             <!-- TURN MANAGEMENT BUTTONS -->
             <div
-              class="flex items-center space-x-2 w-full sm:w-auto justify-end"
+              class="flex flex-wrap @md:flex-nowrap items-stretch gap-2 w-full @2xl:w-auto justify-end"
             >
               <button
                 onclick="changeTurn(-1)"
                 title="Previous turn (← arrow key)"
-                class="bg-gray-700 hover:bg-gray-600 text-white text-sm font-bold py-2 px-3 rounded transition shadow"
+                class="grow basis-2/5 @md:basis-auto whitespace-nowrap bg-gray-700 hover:bg-gray-600 text-white text-sm font-bold py-2 px-3 rounded transition shadow"
               >
                 ◀ Previous
               </button>
               <button
                 onclick="changeTurn(1)"
                 title="Next turn (→ arrow key)"
-                class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold py-2 px-5 rounded transition shadow flex items-center gap-1"
+                class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold py-2 px-5 rounded transition shadow flex items-center justify-center gap-1 grow basis-2/5 @md:basis-auto whitespace-nowrap"
               >
                 Next ▶
               </button>
-              <span class="text-gray-600 px-1">|</span>
+              <span class="hidden @2xl:inline self-center text-gray-600 px-1"
+                >|</span
+              >
               <button
                 onclick="sortInitiative()"
-                class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-2 px-3 rounded transition shadow"
+                class="grow basis-2/5 @md:basis-auto whitespace-nowrap bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-2 px-3 rounded transition shadow"
               >
                 Sort 🎲
               </button>
               <button
                 onclick="clearEncounter()"
-                class="bg-gray-700 hover:bg-gray-600 text-gray-400 hover:text-gray-200 text-sm font-bold py-2 px-3 rounded transition"
+                class="grow basis-2/5 @md:basis-auto whitespace-nowrap bg-gray-700 hover:bg-gray-600 text-gray-400 hover:text-gray-200 text-sm font-bold py-2 px-3 rounded transition"
               >
                 Clear
               </button>
@@ -226,8 +232,10 @@
           </div>
 
           <div class="overflow-x-auto">
-            <table class="w-full table-fixed text-left border-collapse">
-              <thead>
+            <table
+              class="block @2xl:table w-full table-fixed text-left border-collapse"
+            >
+              <thead class="hidden @2xl:table-header-group">
                 <tr class="border-b border-gray-700 text-gray-400 text-sm">
                   <th class="py-2 px-3 w-20">Init</th>
                   <th class="py-2 px-3">Name</th>
@@ -236,7 +244,7 @@
                   <th class="py-2 px-3 w-28 text-center">Actions</th>
                 </tr>
               </thead>
-              <tbody id="tracker-table-body">
+              <tbody id="tracker-table-body" class="block @2xl:table-row-group">
                 <!-- Rows injected dynamically by JS -->
               </tbody>
             </table>
@@ -726,7 +734,7 @@
         tableBody.innerHTML = "";
 
         if (combatants.length === 0) {
-          tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-gray-500">No combatants in initiative yet.</td></tr>`;
+          tableBody.innerHTML = `<tr class="block @2xl:table-row"><td colspan="5" class="block @2xl:table-cell text-center py-8 text-gray-500">No combatants in initiative yet.</td></tr>`;
           return;
         }
 
@@ -734,7 +742,10 @@
           const isCurrentTurn = activeTurnIndex === index;
           const tr = document.createElement("tr");
 
-          tr.className = `border-b border-gray-700 transition duration-150 ${
+          // In a narrow card: initiative, name and actions on the first line, HP
+          // and roll on the second. The ::before, as wide as the row, is what
+          // starts the second line.
+          tr.className = `flex flex-wrap items-center before:content-[''] before:basis-full before:order-2 @2xl:table-row @2xl:before:hidden border-b border-gray-700 transition duration-150 ${
             isCurrentTurn
               ? "bg-amber-950/40 hover:bg-amber-950/50"
               : "hover:bg-gray-700"
@@ -786,10 +797,10 @@
           }
 
           tr.innerHTML = `
-                    <td class="py-3 px-3">
+                    <td class="block @2xl:table-cell py-3 px-3">
                         ${renderInitCell(c, isCurrentTurn)}
                     </td>
-                    <td class="py-3 px-3 font-medium">
+                    <td class="block @2xl:table-cell flex-1 min-w-0 py-3 pr-1 @2xl:px-3 font-medium">
                         <div class="flex items-center gap-1">
                             <span>${nameIcon}</span>
                             <input type="text" value="${c.name}"
@@ -798,18 +809,24 @@
                                 class="flex-1 min-w-0 bg-transparent border border-transparent hover:border-gray-600 focus:border-gray-500 focus:bg-gray-700 rounded px-1 py-0.5 focus:outline-none ${nameClass}">
                             ${
                               isCurrentTurn
-                                ? '<span class="text-xs bg-amber-500 text-gray-900 px-1.5 py-0.5 rounded font-bold tracking-wide animate-pulse whitespace-nowrap">ACTIVE</span>'
+                                ? '<span class="hidden @2xl:inline text-xs bg-amber-500 text-gray-900 px-1.5 py-0.5 rounded font-bold tracking-wide animate-pulse whitespace-nowrap">ACTIVE</span>'
                                 : ""
                             }
                         </div>
                     </td>
-                    <td class="py-3 px-3">
+                    <td class="${
+                      c.isMonster ? "block" : "hidden"
+                    } @2xl:table-cell order-3 pb-3 @2xl:pt-3 px-3">
                         ${hpHtml}
                     </td>
-                    <td class="py-3 px-3 text-center">
+                    <td class="${
+                      c.initiative === null || c.initiative === undefined
+                        ? "block"
+                        : "hidden"
+                    } @2xl:table-cell order-3 ml-auto pb-3 @2xl:pt-3 px-3 text-center">
                         ${renderRollCell(c)}
                     </td>
-                    <td class="py-3 px-3 text-center">
+                    <td class="block @2xl:table-cell order-1 py-3 px-3 text-center">
                         <div class="flex items-center justify-center gap-2">
                             ${renderReorderControls(c, index)}
                             <button onclick="removeCombatant(${index})" class="text-gray-500 hover:text-red-500 text-sm transition">✕</button>
